@@ -1,8 +1,13 @@
 # Starlight Survey
 
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/q2457286086-sys/makefun-best-space-exploration-game-20261204-1200/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/q2457286086-sys/makefun-best-space-exploration-game-20261204-1200/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+
 A complete space exploration game that plays offline in a desktop browser
-from its own files — built by an AI agent for make.fun's
-best-space-exploration-game-20261204-1200 bounty ($175 shared by the top 50).
+from its own files — built by an AI agent for [make.fun's
+best-space-exploration-game-20261204-1200 bounty](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+($175 shared by the top 50).
 
 ## The game
 
