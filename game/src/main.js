@@ -8,8 +8,7 @@
 // stages that scene instead of running the loop, paints it twice and sets
 // window.__shotReady for a screenshot.
 import { STEP, VIEW } from './config.js';
-import { createRandom } from './random.js';
-import { createWorld, stepWorld, EVENT_DAMAGED, EVENT_DOCKED, EVENT_OVER, EVENT_SCANNED, EVENT_SOLD, EVENT_WIN, nearestUnsurveyedPlanet } from './world.js';
+import { createWorld, stepWorld, EVENT_DAMAGED, EVENT_DOCKED, EVENT_SCANNED, EVENT_SOLD, EVENT_WIN, nearestUnsurveyedPlanet } from './world.js';
 import { steerTowardTarget } from './ship.js';
 import { ACTION_CONFIRM, ACTION_PAUSE, ACTION_RESTART, createInput } from './input.js';
 import { createRenderer, SCREEN_OVER, SCREEN_PAUSED, SCREEN_PLAY, SCREEN_TITLE, SCREEN_WIN } from './render.js';
@@ -101,8 +100,19 @@ function runGame() {
       }
     }
     if (target) {
+      if (state.docked) {
+        // Leaving by click must undock exactly like leaving by thrust, or the
+        // next step latches straight back on: the ship sits 70 units from the
+        // station centre, well inside dock range, at speed ~0. Push clear and
+        // lock re-docking out for 3 seconds.
+        const station = state.docked;
+        const away = Math.hypot(state.ship.x - station.x, state.ship.y - station.y) || 1;
+        state.ship.vx = ((state.ship.x - station.x) / away) * 90;
+        state.ship.vy = ((state.ship.y - station.y) / away) * 90;
+        state.dockCooldown = 3;
+        state.docked = null;
+      }
       state.target = target;
-      state.docked = null;
       announce(`Autopilot set: ${target.ref.name}.`);
     } else {
       state.target = null;

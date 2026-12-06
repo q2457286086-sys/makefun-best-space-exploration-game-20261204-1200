@@ -228,7 +228,12 @@ export function stepWorld(world, input, dt = STEP) {
     integrateShip(ship, dt);
     clampToWorld(ship);
     const station = nearestStation(state);
-    if (station && state.dockCooldown <= 0 && shipSpeed(ship) < DOCK.maxSpeed) {
+    // The ship only latches on when the pilot means the station: flying to a
+    // planet on autopilot must not dock the ship just for passing slow and
+    // close by (a planet beside a station would re-dock the ship mid-scan).
+    // Manual flight (no target) and flying to a station still dock.
+    const headingForStation = !state.target || state.target.kind === 'station';
+    if (station && headingForStation && state.dockCooldown <= 0 && shipSpeed(ship) < DOCK.maxSpeed) {
       state.docked = station;
       state.target = null;
       addLog(state, `Docked at ${station.name}. F refuels, R repairs, G sells data.`, 'good');
